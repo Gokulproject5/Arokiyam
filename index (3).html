@@ -1,0 +1,3627 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+  <head>
+    <!-- ═══════════════════════════════════════
+     PRIMARY META
+═══════════════════════════════════════ -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+    <title>
+      Arokiyam — Intelligent Desktop Wellness Companion for Developers
+    </title>
+    <meta
+      name="description"
+      content="Arokiyam is a free, open-source cross-platform desktop wellness app for developers. Monitor stress, get smart break reminders, protect your eyes, and build healthier work habits. Available for Windows, macOS, and Linux."
+    />
+    <meta
+      name="keywords"
+      content="developer wellness app, desktop health app, eye strain prevention, stress monitoring, break reminder software, open source wellness, electron app, developer productivity, healthy coding habits"
+    />
+    <meta name="author" content="Anbuselvan Annamalai" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#0a0f1e" />
+    <link rel="canonical" href="https://arokiyam.app/" />
+
+    <!-- ═══════════════════════════════════════
+     OPEN GRAPH
+═══════════════════════════════════════ -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Arokiyam" />
+    <meta
+      property="og:title"
+      content="Arokiyam — Intelligent Desktop Wellness Companion for Developers"
+    />
+    <meta
+      property="og:description"
+      content="Free, open-source wellness app for developers. Smart break reminders, stress monitoring, eye protection, and hydration tracking. Available for Windows, macOS, and Linux."
+    />
+    <meta property="og:url" content="https://arokiyam.app/" />
+    <meta property="og:image" content="https://arokiyam.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- ═══════════════════════════════════════
+     TWITTER CARD
+═══════════════════════════════════════ -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@anburocky3" />
+    <meta name="twitter:creator" content="@anburocky3" />
+    <meta
+      name="twitter:title"
+      content="Arokiyam — Intelligent Desktop Wellness Companion for Developers"
+    />
+    <meta
+      name="twitter:description"
+      content="Free open-source wellness app. Smart breaks, stress monitoring, eye protection. Works on Windows, macOS, and Linux."
+    />
+    <meta name="twitter:image" content="https://arokiyam.app/og-image.png" />
+
+    <!-- ═══════════════════════════════════════
+     STRUCTURED DATA — SOFTWARE APPLICATION
+═══════════════════════════════════════ -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Arokiyam",
+        "description": "A free, open-source cross-platform desktop wellness companion for developers. Monitors stress signals, prompts healthy breaks, and uses guided overlays to reduce eye strain and fatigue.",
+        "url": "https://arokiyam.app",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": ["Windows", "macOS", "Linux"],
+        "softwareVersion": "1.0.6",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Anbuselvan Annamalai",
+          "url": "https://anbuselvan-annamalai.com"
+        },
+        "license": "https://opensource.org/licenses/MIT",
+        "downloadUrl": "https://github.com/anburocky3/arokiyam-app/releases/tag/v1.0.6",
+        "codeRepository": "https://github.com/anburocky3/arokiyam-app"
+      }
+    </script>
+
+    <!-- ═══════════════════════════════════════
+     STRUCTURED DATA — FAQ
+═══════════════════════════════════════ -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Arokiyam free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Arokiyam is completely free and open-source under the MIT license. No account required, no telemetry, no hidden costs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What platforms does Arokiyam support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Arokiyam supports Windows (installer), macOS (DMG), and Linux (AppImage and Debian package)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Arokiyam monitor stress?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Arokiyam uses keyboard and mouse activity signals via uiohook-napi to detect sustained stress patterns and adjusts its health battery model accordingly."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- ═══════════════════════════════════════
+     FONTS
+═══════════════════════════════════════ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ════════════════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════════════════ */
+      :root {
+        /* palette */
+        --bg: #080c14;
+        --bg-raise: #0d1220;
+        --bg-float: #111829;
+        --bg-subtle: rgba(255, 255, 255, 0.025);
+        --border: rgba(255, 255, 255, 0.07);
+        --border-md: rgba(255, 255, 255, 0.11);
+        --border-hi: rgba(255, 255, 255, 0.18);
+
+        --green: #22c55e;
+        --green-hi: #4ade80;
+        --green-lo: rgba(34, 197, 94, 0.1);
+        --green-glow: rgba(34, 197, 94, 0.22);
+
+        --orange: #f97316;
+        --orange-lo: rgba(249, 115, 22, 0.1);
+        --blue: #3b82f6;
+        --blue-lo: rgba(59, 130, 246, 0.1);
+        --purple: #a855f7;
+        --purple-lo: rgba(168, 85, 247, 0.1);
+        --rose: #f43f5e;
+        --rose-lo: rgba(244, 63, 94, 0.1);
+
+        --txt: #e2e8f0;
+        --txt-2: #94a3b8;
+        --txt-3: #4e5f74;
+
+        /* type scale */
+        --f-xs: 0.72rem;
+        --f-sm: 0.82rem;
+        --f-md: 0.92rem;
+        --f-lg: 1.05rem;
+
+        /* spacing */
+        --sec: 110px;
+        --r: 12px;
+        --r-lg: 18px;
+      }
+
+      /* ════════════════════════════════════════════════════
+   BASE
+════════════════════════════════════════════════════ */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        font-size: 16px;
+      }
+      body {
+        background: var(--bg);
+        color: var(--txt);
+        font-family: "DM Sans", sans-serif;
+        font-weight: 300;
+        line-height: 1.7;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* noise layer */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9000;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.028'/%3E%3C/svg%3E");
+        opacity: 0.55;
+      }
+
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-md);
+        border-radius: 9px;
+      }
+
+      /* ════════════════════════════════════════════════════
+   TYPOGRAPHY
+════════════════════════════════════════════════════ */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5 {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        line-height: 1.1;
+        letter-spacing: -0.025em;
+        color: var(--txt);
+      }
+      h1 {
+        font-size: clamp(2.8rem, 5.5vw, 4.6rem);
+        font-weight: 800;
+      }
+      h2 {
+        font-size: clamp(2rem, 3.8vw, 3.2rem);
+      }
+      h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "DM Sans", sans-serif;
+        font-size: var(--f-xs);
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--green);
+        margin-bottom: 18px;
+      }
+      .eyebrow::before {
+        content: "";
+        width: 18px;
+        height: 1.5px;
+        background: var(--green);
+        border-radius: 99px;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #fff 30%, var(--green-hi));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .green-text {
+        color: var(--green);
+      }
+
+      /* ════════════════════════════════════════════════════
+   LAYOUT UTILITIES
+════════════════════════════════════════════════════ */
+      .container {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .section {
+        padding: var(--sec) 0;
+      }
+      .section-header {
+        margin-bottom: 64px;
+      }
+      .section-header.center {
+        text-align: center;
+      }
+      .section-header.center p {
+        margin: 16px auto 0;
+        max-width: 500px;
+      }
+      .section-header p {
+        color: var(--txt-2);
+        font-size: var(--f-lg);
+        margin-top: 16px;
+        max-width: 520px;
+        line-height: 1.75;
+      }
+
+      /* ════════════════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════════════════ */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 24px;
+        border-radius: var(--r);
+        font-family: "DM Sans", sans-serif;
+        font-size: var(--f-sm);
+        font-weight: 500;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        transition: all 0.2s;
+        white-space: nowrap;
+        position: relative;
+        overflow: hidden;
+      }
+      .btn-primary {
+        background: var(--green);
+        color: #040810;
+        font-weight: 700;
+        box-shadow:
+          0 0 0 1px rgba(34, 197, 94, 0.3),
+          0 4px 20px var(--green-glow);
+      }
+      .btn-primary:hover {
+        background: var(--green-hi);
+        transform: translateY(-2px);
+        box-shadow:
+          0 0 0 1px rgba(74, 222, 128, 0.4),
+          0 8px 28px var(--green-glow);
+      }
+      .btn-ghost {
+        background: var(--bg-subtle);
+        color: var(--txt);
+        border: 1px solid var(--border-md);
+        backdrop-filter: blur(10px);
+      }
+      .btn-ghost:hover {
+        border-color: var(--border-hi);
+        background: rgba(255, 255, 255, 0.06);
+      }
+      .btn-sm {
+        padding: 8px 18px;
+        font-size: var(--f-xs);
+      }
+      .btn svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+
+      /* ════════════════════════════════════════════════════
+   NAV
+════════════════════════════════════════════════════ */
+      #nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 800;
+        height: 60px;
+        background: rgba(8, 12, 20, 0.82);
+        backdrop-filter: blur(24px) saturate(180%);
+        border-bottom: 1px solid var(--border);
+        transition:
+          background 0.3s,
+          box-shadow 0.3s;
+      }
+      #nav.scrolled {
+        background: rgba(8, 12, 20, 0.96);
+        box-shadow: 0 1px 0 var(--border);
+      }
+      .nav-inner {
+        max-width: 1160px;
+        margin: 0 auto;
+        padding: 0 32px;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        font-family: "Syne", sans-serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--txt);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .nav-logo-mark {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+        background: linear-gradient(140deg, #16a34a, var(--green));
+        display: grid;
+        place-items: center;
+        box-shadow: 0 0 12px var(--green-glow);
+      }
+      .nav-logo-mark svg {
+        width: 15px;
+        height: 15px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 2.3;
+      }
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav-menu a {
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: var(--f-sm);
+        font-weight: 400;
+        color: var(--txt-2);
+        text-decoration: none;
+        transition: all 0.18s;
+      }
+      .nav-menu a:hover {
+        color: var(--txt);
+        background: var(--bg-subtle);
+      }
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav-gh {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: var(--f-sm);
+        font-weight: 400;
+        color: var(--txt-2);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        transition: all 0.18s;
+      }
+      .nav-gh:hover {
+        border-color: var(--border-md);
+        color: var(--txt);
+      }
+      .nav-gh svg {
+        width: 14px;
+        height: 14px;
+        fill: var(--txt-2);
+      }
+
+      /* ════════════════════════════════════════════════════
+   HERO
+════════════════════════════════════════════════════ */
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 100px 32px 80px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      /* background layers */
+      .hero-aurora {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 1100px 700px at 50% -5%,
+            rgba(34, 197, 94, 0.055) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 600px 500px at 85% 90%,
+            rgba(59, 130, 246, 0.04) 0%,
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 400px 400px at 5% 80%,
+            rgba(168, 85, 247, 0.035) 0%,
+            transparent 55%
+          );
+      }
+      .hero-lines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 72px 72px;
+        mask-image: radial-gradient(
+          ellipse 90% 80% at 50% 40%,
+          #000 0%,
+          transparent 75%
+        );
+        opacity: 0.35;
+      }
+      /* animated scan line */
+      .hero-scan {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--green) 50%,
+          transparent 100%
+        );
+        opacity: 0.4;
+        animation: scan 6s ease-in-out infinite;
+      }
+      @keyframes scan {
+        0%,
+        100% {
+          top: 20%;
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.4;
+        }
+        80% {
+          opacity: 0.4;
+        }
+        50% {
+          top: 78%;
+        }
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 5px 14px 5px 6px;
+        border-radius: 99px;
+        background: var(--bg-float);
+        border: 1px solid var(--border-md);
+        font-size: var(--f-xs);
+        font-weight: 500;
+        color: var(--txt-2);
+        margin-bottom: 32px;
+        animation: fadeDown 0.5s ease both;
+      }
+      .badge-pill {
+        padding: 2px 10px;
+        border-radius: 99px;
+        background: var(--green-lo);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--green);
+      }
+      .badge-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: blink 2s infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.3;
+        }
+      }
+
+      .hero h1 {
+        max-width: 860px;
+        margin: 0 auto;
+        animation: fadeUp 0.65s 0.08s ease both;
+        font-size: clamp(2.6rem, 5.8vw, 4.8rem);
+      }
+      .hero-desc {
+        font-size: 1.08rem;
+        color: var(--txt-2);
+        max-width: 560px;
+        margin: 24px auto 0;
+        line-height: 1.8;
+        font-weight: 300;
+        animation: fadeUp 0.65s 0.18s ease both;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 40px;
+        animation: fadeUp 0.65s 0.28s ease both;
+      }
+      .hero-platforms {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 36px;
+        animation: fadeUp 0.65s 0.36s ease both;
+      }
+      .plat-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 12px;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        font-weight: 400;
+      }
+
+      /* ─── hero dashboard mockup ─── */
+      .hero-mockup {
+        margin-top: 80px;
+        width: 100%;
+        max-width: 960px;
+        position: relative;
+        animation: fadeUp 0.8s 0.44s ease both;
+      }
+      .mockup-glow {
+        position: absolute;
+        bottom: -40px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 70%;
+        height: 80px;
+        background: radial-gradient(
+          ellipse,
+          var(--green-glow) 0%,
+          transparent 70%
+        );
+        filter: blur(28px);
+        pointer-events: none;
+      }
+      .mockup-frame {
+        background: var(--bg-float);
+        border: 1px solid var(--border-md);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.04),
+          0 40px 100px rgba(0, 0, 0, 0.55),
+          inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
+      .mockup-bar {
+        background: var(--bg-raise);
+        padding: 12px 18px;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        border-bottom: 1px solid var(--border);
+      }
+      .m-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .m-title {
+        margin-left: 14px;
+        font-size: var(--f-xs);
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--txt-3);
+      }
+      .mockup-body {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .m-card {
+        background: var(--bg-raise);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+      }
+      .m-card.c2 {
+        grid-column: span 2;
+      }
+      .m-lbl {
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--txt-3);
+        margin-bottom: 10px;
+      }
+      .m-val {
+        font-family: "Syne", sans-serif;
+        font-size: 2rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .m-val.g {
+        color: var(--green);
+      }
+      .m-val.o {
+        color: var(--orange);
+      }
+      .m-val.b {
+        color: var(--blue);
+      }
+      .m-track {
+        margin-top: 10px;
+        background: var(--bg);
+        border-radius: 99px;
+        height: 4px;
+        overflow: hidden;
+      }
+      .m-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: linear-gradient(90deg, var(--green), var(--green-hi));
+        width: 72%;
+      }
+      .m-bars {
+        display: flex;
+        gap: 3px;
+        margin-top: 10px;
+        align-items: flex-end;
+        height: 28px;
+      }
+      .m-bar {
+        flex: 1;
+        background: var(--bg);
+        border-radius: 3px;
+        transition: height 0.3s;
+      }
+      .m-bar.a {
+        background: var(--orange);
+        opacity: 0.7;
+      }
+      .m-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .m-row {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--bg);
+        border-radius: 6px;
+        padding: 6px 9px;
+        font-size: var(--f-xs);
+        color: var(--txt-2);
+      }
+      .m-row-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .m-row-t {
+        margin-left: auto;
+        font-size: 10px;
+        color: var(--txt-3);
+      }
+      .m-stat {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        margin-top: 7px;
+      }
+
+      /* ════════════════════════════════════════════════════
+   SOCIAL PROOF TICKER
+════════════════════════════════════════════════════ */
+      .ticker-strip {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 0;
+        overflow: hidden;
+        position: relative;
+        background: var(--bg-raise);
+      }
+      .ticker-inner {
+        display: flex;
+        gap: 48px;
+        animation: ticker 28s linear infinite;
+        width: max-content;
+      }
+      .ticker-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        white-space: nowrap;
+        font-size: var(--f-sm);
+        color: var(--txt-3);
+        font-weight: 400;
+      }
+      .ticker-item strong {
+        color: var(--txt-2);
+        font-weight: 500;
+      }
+      .ticker-sep {
+        color: var(--border-md);
+        font-size: 0.6rem;
+      }
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ════════════════════════════════════════════════════
+   PRODUCT PREVIEWS
+════════════════════════════════════════════════════ */
+      .previews-section {
+        background: var(--bg-raise);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+      .previews-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-top: 56px;
+      }
+      .prev-card {
+        background: var(--bg-float);
+        padding: 28px 22px 22px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.25s;
+        cursor: default;
+      }
+      .prev-card:hover {
+        background: var(--bg-raise);
+      }
+      .prev-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        opacity: 0;
+        transition: opacity 0.25s;
+      }
+      .prev-card:hover::before {
+        opacity: 1;
+      }
+      .prev-green::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--green),
+          transparent
+        );
+      }
+      .prev-orange::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--orange),
+          transparent
+        );
+      }
+      .prev-blue::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--blue),
+          transparent
+        );
+      }
+      .prev-purple::before {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--purple),
+          transparent
+        );
+      }
+
+      .prev-overlay {
+        width: 100%;
+        aspect-ratio: 4/3;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+      .prev-green .prev-overlay {
+        background:
+          radial-gradient(
+            circle at 50% 30%,
+            rgba(34, 197, 94, 0.12),
+            transparent 65%
+          ),
+          var(--bg);
+      }
+      .prev-orange .prev-overlay {
+        background:
+          radial-gradient(
+            circle at 50% 30%,
+            rgba(249, 115, 22, 0.14),
+            transparent 65%
+          ),
+          var(--bg);
+      }
+      .prev-blue .prev-overlay {
+        background:
+          radial-gradient(
+            circle at 50% 30%,
+            rgba(59, 130, 246, 0.14),
+            transparent 65%
+          ),
+          var(--bg);
+      }
+      .prev-purple .prev-overlay {
+        background:
+          radial-gradient(
+            circle at 50% 30%,
+            rgba(168, 85, 247, 0.14),
+            transparent 65%
+          ),
+          var(--bg);
+      }
+
+      .prev-ico {
+        font-size: 2rem;
+        margin-bottom: 10px;
+        display: block;
+      }
+      .prev-timer {
+        font-family: "Syne", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .prev-timer.g {
+        color: var(--green);
+      }
+      .prev-timer.o {
+        color: var(--orange);
+      }
+      .prev-timer.b {
+        color: var(--blue);
+      }
+      .prev-timer.p {
+        color: var(--purple);
+      }
+      .prev-hint {
+        font-size: 10px;
+        color: var(--txt-3);
+        margin-top: 6px;
+        text-align: center;
+        padding: 0 12px;
+      }
+      .prev-badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 3px 8px;
+        border-radius: 99px;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .prev-badge.g {
+        background: var(--green-lo);
+        color: var(--green);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+      }
+      .prev-badge.o {
+        background: var(--orange-lo);
+        color: var(--orange);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+      }
+      .prev-badge.b {
+        background: var(--blue-lo);
+        color: var(--blue);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+      }
+      .prev-badge.p {
+        background: var(--purple-lo);
+        color: var(--purple);
+        border: 1px solid rgba(168, 85, 247, 0.2);
+      }
+
+      .prev-card h3 {
+        font-size: 0.92rem;
+        margin-bottom: 5px;
+      }
+      .prev-card p {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        line-height: 1.6;
+      }
+
+      /* ════════════════════════════════════════════════════
+   METRICS BAND
+════════════════════════════════════════════════════ */
+      .metrics-band {
+        padding: 56px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .metrics-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        divide-x: 1px solid var(--border);
+      }
+      .metric-item {
+        padding: 0 40px;
+        border-right: 1px solid var(--border);
+        text-align: center;
+      }
+      .metric-item:last-child {
+        border-right: none;
+      }
+      .metric-num {
+        font-family: "Syne", sans-serif;
+        font-size: 2.8rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--txt);
+      }
+      .metric-num span {
+        color: var(--green);
+      }
+      .metric-lbl {
+        font-size: var(--f-sm);
+        color: var(--txt-3);
+        margin-top: 6px;
+      }
+
+      /* ════════════════════════════════════════════════════
+   FEATURES
+════════════════════════════════════════════════════ */
+      .feats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+      }
+      .feat {
+        background: var(--bg-float);
+        padding: 32px 28px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.22s;
+      }
+      .feat:hover {
+        background: var(--bg-raise);
+      }
+      .feat::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at 0% 100%,
+          var(--accent-lo, rgba(34, 197, 94, 0.06)) 0%,
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .feat:hover::after {
+        opacity: 1;
+      }
+      /* accent colors */
+      .feat.orange {
+        --accent-lo: rgba(249, 115, 22, 0.08);
+      }
+      .feat.blue {
+        --accent-lo: rgba(59, 130, 246, 0.08);
+      }
+      .feat.purple {
+        --accent-lo: rgba(168, 85, 247, 0.08);
+      }
+      .feat.rose {
+        --accent-lo: rgba(244, 63, 94, 0.08);
+      }
+
+      .feat-chip {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+        border: 1px solid var(--border);
+        position: relative;
+        z-index: 1;
+      }
+      .feat-chip.g {
+        background: var(--green-lo);
+        border-color: rgba(34, 197, 94, 0.18);
+      }
+      .feat-chip.o {
+        background: var(--orange-lo);
+        border-color: rgba(249, 115, 22, 0.18);
+      }
+      .feat-chip.b {
+        background: var(--blue-lo);
+        border-color: rgba(59, 130, 246, 0.18);
+      }
+      .feat-chip.p {
+        background: var(--purple-lo);
+        border-color: rgba(168, 85, 247, 0.18);
+      }
+      .feat-chip.ro {
+        background: var(--rose-lo);
+        border-color: rgba(244, 63, 94, 0.18);
+      }
+
+      .feat h3 {
+        margin-bottom: 8px;
+        position: relative;
+        z-index: 1;
+        font-size: 1rem;
+      }
+      .feat p {
+        font-size: var(--f-sm);
+        color: var(--txt-2);
+        line-height: 1.72;
+        position: relative;
+        z-index: 1;
+      }
+      .feat-tags {
+        display: flex;
+        gap: 5px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+        position: relative;
+        z-index: 1;
+      }
+      .ftag {
+        padding: 2px 9px;
+        border-radius: 99px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+      }
+      .ftag.g {
+        background: var(--green-lo);
+        color: var(--green);
+      }
+      .ftag.o {
+        background: var(--orange-lo);
+        color: var(--orange);
+      }
+      .ftag.p {
+        background: var(--purple-lo);
+        color: var(--purple);
+      }
+
+      /* ════════════════════════════════════════════════════
+   BENTO — DEVELOPER SECTION
+════════════════════════════════════════════════════ */
+      .bento {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto;
+        gap: 16px;
+        margin-top: 56px;
+      }
+      .bento-a {
+        grid-column: 1;
+        grid-row: 1/3;
+      }
+      .bento-b {
+        grid-column: 2;
+        grid-row: 1;
+      }
+      .bento-c {
+        grid-column: 2;
+        grid-row: 2;
+      }
+
+      .bento-card {
+        background: var(--bg-float);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        padding: 32px;
+        position: relative;
+        overflow: hidden;
+        height: 100%;
+      }
+      .bento-card h3 {
+        margin-bottom: 12px;
+      }
+      .bento-card > p {
+        font-size: var(--f-sm);
+        color: var(--txt-2);
+        line-height: 1.7;
+        margin-bottom: 24px;
+      }
+
+      /* terminal inside bento */
+      .terminal {
+        background: #050810;
+        border: 1px solid var(--border-md);
+        border-radius: 10px;
+        overflow: hidden;
+        font-family: "Courier New", monospace;
+        font-size: 0.78rem;
+        line-height: 1.8;
+      }
+      .term-bar {
+        background: var(--bg-raise);
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        border-bottom: 1px solid var(--border);
+      }
+      .t-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+      }
+      .term-body {
+        padding: 18px 20px;
+      }
+      .t-c {
+        color: var(--txt-3);
+      }
+      .t-g {
+        color: var(--green);
+      }
+      .t-b {
+        color: var(--blue);
+      }
+      .t-o {
+        color: var(--orange);
+      }
+      .t-w {
+        color: var(--txt-2);
+      }
+
+      /* checklist */
+      .dev-checks {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .dev-check {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: var(--f-sm);
+        color: var(--txt-2);
+      }
+      .dev-check::before {
+        content: "";
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background: var(--green-lo);
+        border: 1px solid rgba(34, 197, 94, 0.25);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%2322c55e' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        background-size: 10px;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      /* who-chips */
+      .who-row {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .who-chip {
+        padding: 5px 13px;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        font-size: var(--f-xs);
+        color: var(--txt-2);
+      }
+
+      /* stack pills */
+      .stack-row {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .stack-pill {
+        padding: 5px 13px;
+        border-radius: 99px;
+        background: var(--bg-raise);
+        border: 1px solid var(--border-md);
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        transition: all 0.18s;
+      }
+      .stack-pill:hover {
+        border-color: var(--green);
+        color: var(--green);
+        background: var(--green-lo);
+      }
+
+      /* ════════════════════════════════════════════════════
+   PLATFORMS — REDESIGN
+════════════════════════════════════════════════════ */
+
+      /* version banner */
+      .dl-version-bar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        padding: 14px 28px;
+        border-radius: var(--r);
+        background: var(--bg-float);
+        border: 1px solid var(--border-md);
+        margin-bottom: 52px;
+        flex-wrap: wrap;
+      }
+      .dl-ver-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 99px;
+        background: var(--green-lo);
+        border: 1px solid rgba(34, 197, 94, 0.2);
+        font-size: var(--f-xs);
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        color: var(--green);
+        text-transform: uppercase;
+      }
+      .dl-ver-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--green);
+        animation: blink 2s infinite;
+      }
+      .dl-version-bar span {
+        font-size: var(--f-sm);
+        color: var(--txt-3);
+      }
+      .dl-version-bar strong {
+        color: var(--txt-2);
+        font-weight: 500;
+      }
+
+      /* main platform layout */
+      .plats-wrap {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--border-md);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        background: var(--border);
+      }
+
+      /* each platform panel */
+      .plat-panel {
+        background: var(--bg-float);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: background 0.25s;
+      }
+      .plat-panel:hover {
+        background: var(--bg-raise);
+      }
+
+      /* top accent bar per OS */
+      .plat-panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        transition: opacity 0.3s;
+      }
+      .pp-win::before {
+        background: linear-gradient(90deg, #0078d4, #00bcf2);
+      }
+      .pp-mac::before {
+        background: linear-gradient(90deg, #888, #e0e0e0);
+      }
+      .pp-lnx::before {
+        background: linear-gradient(90deg, var(--orange), #fbbf24);
+      }
+
+      /* header zone */
+      .plat-head {
+        padding: 36px 32px 24px;
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        border-bottom: 1px solid var(--border);
+      }
+      .plat-os-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        border: 1px solid var(--border-md);
+      }
+      .pp-win .plat-os-icon {
+        background: rgba(0, 120, 212, 0.1);
+        border-color: rgba(0, 120, 212, 0.2);
+      }
+      .pp-mac .plat-os-icon {
+        background: rgba(180, 180, 180, 0.08);
+        border-color: rgba(180, 180, 180, 0.15);
+      }
+      .pp-lnx .plat-os-icon {
+        background: rgba(249, 115, 22, 0.1);
+        border-color: rgba(249, 115, 22, 0.2);
+      }
+      .plat-os-icon svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .plat-head-text {
+      }
+      .plat-panel h3 {
+        font-size: 1.15rem;
+        margin-bottom: 4px;
+      }
+      .plat-desc {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        line-height: 1.6;
+      }
+
+      /* features list inside panel */
+      .plat-features {
+        padding: 20px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+        flex: 1;
+      }
+      .plat-feat {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+      }
+      .plat-feat::before {
+        content: "";
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        background-size: 10px;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+      .pp-win .plat-feat::before {
+        background-color: rgba(0, 120, 212, 0.12);
+        border: 1px solid rgba(0, 120, 212, 0.2);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%230078d4' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .pp-mac .plat-feat::before {
+        background-color: rgba(180, 180, 180, 0.1);
+        border: 1px solid rgba(180, 180, 180, 0.18);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23aaa' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+      .pp-lnx .plat-feat::before {
+        background-color: rgba(249, 115, 22, 0.1);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 12 12' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M2 6l3 3 5-5' stroke='%23f97316' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      }
+
+      /* download buttons zone */
+      .plat-dl-zone {
+        padding: 24px 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .dl-btn-primary {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        text-decoration: none;
+        border: 1px solid var(--border-md);
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      .dl-btn-primary:hover {
+        box-shadow: 0 4px 20px rgba(34, 197, 94, 0.15);
+      }
+      .pp-win .dl-btn-primary:hover {
+        border-color: rgba(0, 120, 212, 0.4);
+        box-shadow: 0 4px 20px rgba(0, 120, 212, 0.15);
+      }
+      .pp-mac .dl-btn-primary:hover {
+        border-color: rgba(180, 180, 180, 0.35);
+      }
+      .pp-lnx .dl-btn-primary:hover {
+        border-color: rgba(249, 115, 22, 0.4);
+        box-shadow: 0 4px 20px rgba(249, 115, 22, 0.12);
+      }
+
+      .dl-btn-icon {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-right: 1px solid var(--border-md);
+      }
+      .pp-win .dl-btn-icon {
+        background: rgba(0, 120, 212, 0.1);
+      }
+      .pp-mac .dl-btn-icon {
+        background: rgba(180, 180, 180, 0.08);
+      }
+      .pp-lnx .dl-btn-icon {
+        background: rgba(249, 115, 22, 0.1);
+      }
+
+      .dl-btn-icon svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .pp-win .dl-btn-icon svg {
+        stroke: #60a5fa;
+      }
+      .pp-mac .dl-btn-icon svg {
+        stroke: #bbb;
+      }
+      .pp-lnx .dl-btn-icon svg {
+        stroke: var(--orange);
+      }
+
+      .dl-btn-body {
+        flex: 1;
+        padding: 10px 14px;
+        background: var(--bg);
+      }
+      .dl-btn-body:hover {
+        background: var(--bg-raise);
+      }
+      .dl-type {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--txt-3);
+      }
+      .dl-filename {
+        font-size: var(--f-xs);
+        font-weight: 500;
+        color: var(--txt-2);
+        margin-top: 1px;
+      }
+
+      .dl-btn-arrow {
+        width: 38px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        background: var(--bg);
+        border-left: 1px solid var(--border);
+        transition: background 0.18s;
+        height: 100%;
+      }
+      .dl-btn-arrow:hover,
+      .dl-btn-primary:hover .dl-btn-arrow {
+        background: var(--bg-float);
+      }
+      .dl-btn-arrow svg {
+        width: 12px;
+        height: 12px;
+        stroke: var(--txt-3);
+        fill: none;
+        stroke-width: 2;
+      }
+
+      /* secondary (alt format) */
+      .dl-btn-alt {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 9px 14px;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        color: var(--txt-3);
+        font-size: var(--f-xs);
+        font-weight: 500;
+        transition: all 0.18s;
+      }
+      .dl-btn-alt:hover {
+        border-color: var(--border-md);
+        color: var(--txt-2);
+        background: var(--bg);
+      }
+      .dl-btn-alt svg {
+        width: 11px;
+        height: 11px;
+        stroke: var(--txt-3);
+        fill: none;
+        stroke-width: 2;
+      }
+
+      /* bottom release notes strip */
+      .dl-release-strip {
+        margin-top: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 16px 24px;
+        border-radius: var(--r);
+        background: var(--bg-float);
+        border: 1px solid var(--border);
+        flex-wrap: wrap;
+      }
+      .dl-release-strip a {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        transition: color 0.18s;
+      }
+      .dl-release-strip a:hover {
+        color: var(--green);
+      }
+      .dl-release-strip a svg {
+        width: 11px;
+        height: 11px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+      .dl-sep {
+        width: 1px;
+        height: 14px;
+        background: var(--border);
+      }
+
+      /* ════════════════════════════════════════════════════
+   COMPARISON TABLE
+════════════════════════════════════════════════════ */
+      .compare-wrap {
+        background: var(--bg-float);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-top: 56px;
+      }
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .compare-table thead {
+        background: var(--bg-raise);
+        border-bottom: 1px solid var(--border-md);
+      }
+      .compare-table th {
+        padding: 16px 28px;
+        text-align: left;
+        font-family: "Syne", sans-serif;
+        font-size: var(--f-xs);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .compare-table th.col-problem {
+        color: #f87171;
+      }
+      .compare-table th.col-solution {
+        color: var(--green);
+      }
+      .compare-table tbody tr {
+        border-top: 1px solid var(--border);
+        transition: background 0.18s;
+      }
+      .compare-table tbody tr:hover {
+        background: var(--bg-subtle);
+      }
+      .compare-table td {
+        padding: 16px 28px;
+        font-size: var(--f-sm);
+        vertical-align: middle;
+      }
+      .compare-table td:first-child {
+        color: #fca5a5;
+      }
+      .compare-table td:last-child {
+        color: #86efac;
+      }
+      .col-icon {
+        width: 48px;
+        text-align: center;
+        padding: 16px 0;
+      }
+      .col-icon span {
+        width: 28px;
+        height: 28px;
+        border-radius: 99px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+      .col-icon .prob {
+        background: var(--rose-lo);
+      }
+      .col-icon .sol {
+        background: var(--green-lo);
+      }
+
+      /* ════════════════════════════════════════════════════
+   FAQ
+════════════════════════════════════════════════════ */
+      .faq-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        border-radius: var(--r-lg);
+        overflow: hidden;
+        margin-top: 56px;
+      }
+      .faq-item {
+        background: var(--bg-float);
+      }
+      .faq-q {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 28px;
+        font-family: "Syne", sans-serif;
+        font-size: 0.96rem;
+        font-weight: 600;
+        color: var(--txt);
+        text-align: left;
+        background: none;
+        border: none;
+        cursor: pointer;
+        transition: background 0.18s;
+      }
+      .faq-q:hover {
+        background: var(--bg-raise);
+      }
+      .faq-chevron {
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-md);
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        transition:
+          transform 0.25s,
+          background 0.18s;
+      }
+      .faq-chevron svg {
+        width: 10px;
+        height: 10px;
+        stroke: var(--txt-2);
+        fill: none;
+        stroke-width: 2;
+        transition: stroke 0.18s;
+      }
+      .faq-item.open .faq-chevron {
+        transform: rotate(180deg);
+        background: var(--green-lo);
+        border-color: rgba(34, 197, 94, 0.25);
+      }
+      .faq-item.open .faq-chevron svg {
+        stroke: var(--green);
+      }
+      .faq-a {
+        padding: 0 28px;
+        font-size: var(--f-sm);
+        color: var(--txt-2);
+        line-height: 1.78;
+        max-height: 0;
+        overflow: hidden;
+        transition:
+          max-height 0.35s ease,
+          padding 0.25s;
+      }
+      .faq-item.open .faq-a {
+        max-height: 200px;
+        padding: 0 28px 22px;
+      }
+
+      /* ════════════════════════════════════════════════════
+   CTA FINAL
+════════════════════════════════════════════════════ */
+      .cta-final {
+        text-align: center;
+        padding: var(--sec) 32px;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse 800px 500px at 50% 60%,
+          rgba(34, 197, 94, 0.06) 0%,
+          transparent 60%
+        );
+      }
+      .cta-rings {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 600px;
+        height: 600px;
+        pointer-events: none;
+      }
+      .cta-ring {
+        position: absolute;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .cta-ring:nth-child(1) {
+        width: 300px;
+        height: 300px;
+      }
+      .cta-ring:nth-child(2) {
+        width: 480px;
+        height: 480px;
+        opacity: 0.6;
+      }
+      .cta-ring:nth-child(3) {
+        width: 640px;
+        height: 640px;
+        opacity: 0.3;
+      }
+
+      .cta-final h2 {
+        margin: 0 auto 16px;
+        max-width: 640px;
+      }
+      .cta-final p {
+        color: var(--txt-2);
+        max-width: 460px;
+        margin: 0 auto 40px;
+        font-size: var(--f-lg);
+      }
+      .cta-btns {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .cta-note {
+        margin-top: 16px;
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+        padding: 20px;
+      }
+      .cta-note span {
+        color: var(--green);
+      }
+
+      /* ════════════════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════════════════ */
+      footer {
+        background: var(--bg-raise);
+        border-top: 1px solid var(--border);
+      }
+      .foot-main {
+        padding: 72px 0 52px;
+        display: grid;
+        grid-template-columns: 2.4fr 1fr 1fr 1fr;
+        gap: 52px;
+      }
+      .foot-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Syne", sans-serif;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--txt);
+        text-decoration: none;
+        margin-bottom: 14px;
+      }
+      .foot-logo .nav-logo-mark {
+        background: linear-gradient(140deg, #16a34a, var(--green));
+      }
+      .foot-tagline {
+        font-size: var(--f-sm);
+        color: var(--txt-3);
+        line-height: 1.75;
+        max-width: 280px;
+        margin-bottom: 24px;
+      }
+      .foot-socials {
+        display: flex;
+        gap: 8px;
+      }
+      .soc-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: var(--bg-subtle);
+        border: 1px solid var(--border);
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        transition: all 0.18s;
+      }
+      .soc-btn:hover {
+        border-color: var(--border-md);
+        background: rgba(255, 255, 255, 0.07);
+      }
+      .soc-btn svg {
+        width: 13px;
+        height: 13px;
+        fill: var(--txt-3);
+        transition: fill 0.18s;
+      }
+      .soc-btn:hover svg {
+        fill: var(--txt);
+      }
+
+      .foot-col h5 {
+        font-family: "Syne", sans-serif;
+        font-size: var(--f-xs);
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--txt-2);
+        margin-bottom: 18px;
+      }
+      .foot-col ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+      .foot-col ul a {
+        font-size: var(--f-sm);
+        color: var(--txt-3);
+        text-decoration: none;
+        transition: color 0.18s;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .foot-col ul a:hover {
+        color: var(--txt);
+      }
+      .foot-col ul a .ext {
+        font-size: 9px;
+        opacity: 0.35;
+      }
+
+      .foot-bottom {
+        padding: 20px 0;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+      .foot-copy {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+      }
+      .foot-made {
+        font-size: var(--f-xs);
+        color: var(--txt-3);
+      }
+      .foot-made a {
+        color: var(--green);
+        text-decoration: none;
+      }
+      .foot-badges {
+        display: flex;
+        gap: 6px;
+      }
+      .f-badge {
+        padding: 3px 9px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: var(--bg-subtle);
+        font-size: 10px;
+        color: var(--txt-3);
+      }
+
+      /* ════════════════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════════════════ */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes fadeDown {
+        from {
+          opacity: 0;
+          transform: translateY(-14px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ════════════════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════════════════ */
+      @media (max-width: 1024px) {
+        :root {
+          --sec: 80px;
+        }
+        .nav-menu {
+          display: none;
+        }
+        .mockup-body {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .m-card.c2 {
+          grid-column: span 2;
+        }
+        .feats-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .bento {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+        .bento-a,
+        .bento-b,
+        .bento-c {
+          grid-column: 1;
+          grid-row: auto;
+        }
+        .plats-wrap {
+          grid-template-columns: 1fr;
+        }
+        .metrics-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .metric-item {
+          padding: 20px;
+          border-bottom: 1px solid var(--border);
+        }
+        .foot-main {
+          grid-template-columns: 1fr 1fr;
+          padding: 48px 0 36px;
+        }
+        .previews-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 640px) {
+        :root {
+          --sec: 60px;
+        }
+        .container {
+          padding: 0 20px;
+        }
+        .nav-inner {
+          padding: 0 20px;
+        }
+        .feats-grid {
+          grid-template-columns: 1fr;
+        }
+        .metrics-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .foot-main {
+          grid-template-columns: 1fr;
+        }
+        .foot-bottom {
+          flex-direction: column;
+          text-align: center;
+        }
+        .previews-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body itemscope itemtype="https://schema.org/WebPage">
+    <!-- ════════════════════════════
+     NAVIGATION
+════════════════════════════ -->
+    <header role="banner">
+      <nav id="nav" aria-label="Main navigation">
+        <div class="nav-inner">
+          <a href="/" class="nav-logo" aria-label="Arokiyam home">
+            <div class="nav-logo-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+            Arokiyam
+          </a>
+          <div class="nav-menu" role="menubar">
+            <a href="#features" role="menuitem">Features</a>
+            <a href="#developer" role="menuitem">Developer</a>
+            <a href="#platforms" role="menuitem">Platforms</a>
+            <a href="#faq" role="menuitem">FAQ</a>
+          </div>
+          <div class="nav-actions">
+            <a
+              href="https://github.com/anburocky3/arokiyam-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="nav-gh"
+              aria-label="View on GitHub"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.528 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.592 1.028 2.683 0 3.842-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.162 22 16.416 22 12c0-5.523-4.477-10-10-10z"
+                />
+              </svg>
+              GitHub
+            </a>
+            <a href="#platforms" class="btn btn-primary btn-sm">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M12 4v12M8 16l4 4 4-4" />
+              </svg>
+              Download
+            </a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ════════════════════════════
+     HERO
+════════════════════════════ -->
+    <main>
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-aurora" aria-hidden="true"></div>
+        <div class="hero-lines" aria-hidden="true"></div>
+        <div class="hero-scan" aria-hidden="true"></div>
+
+        <div class="hero-badge" role="status">
+          <span class="badge-pill">New</span>
+          <span class="badge-dot" aria-hidden="true"></span>
+          Version 1.0.6 is now available — free &amp; open source
+        </div>
+
+        <h1 id="hero-heading">
+          The Wellness Layer Every Developer
+          <span class="gradient-text">Deserves</span>
+        </h1>
+
+        <p class="hero-desc">
+          Arokiyam monitors your keyboard and mouse activity, intelligently
+          schedules wellness breaks, and guides you through evidence-based
+          health rituals — so you stay sharp across every session.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#platforms" class="btn btn-primary">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.5"
+              aria-hidden="true"
+            >
+              <path d="M12 4v12M8 16l4 4 4-4" />
+              <path d="M4 20h16" />
+            </svg>
+            Download Arokiyam — Free
+          </a>
+          <a
+            href="https://github.com/anburocky3/arokiyam-app"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-ghost"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.528 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.592 1.028 2.683 0 3.842-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.162 22 16.416 22 12c0-5.523-4.477-10-10-10z"
+              />
+            </svg>
+            View on GitHub
+          </a>
+        </div>
+
+        <div class="hero-platforms" aria-label="Available platforms">
+          <span class="plat-chip">🪟 Windows</span>
+          <span class="plat-chip">🍎 macOS</span>
+          <span class="plat-chip">🐧 Linux AppImage</span>
+          <span class="plat-chip">🐧 Linux DEB</span>
+          <span class="plat-chip">MIT License</span>
+        </div>
+
+        <!-- Dashboard mock -->
+        <div
+          class="hero-mockup"
+          role="img"
+          aria-label="Arokiyam dashboard preview"
+        >
+          <div class="mockup-glow" aria-hidden="true"></div>
+          <div class="mockup-frame">
+            <div class="mockup-bar" aria-hidden="true">
+              <span class="m-dot" style="background: #ef4444"></span>
+              <span class="m-dot" style="background: #f59e0b"></span>
+              <span class="m-dot" style="background: #22c55e"></span>
+              <span class="m-title">Arokiyam · Dashboard · v1.0.6</span>
+            </div>
+            <div class="mockup-body">
+              <div class="m-card">
+                <div class="m-lbl">Health Battery</div>
+                <div class="m-val g">72%</div>
+                <div class="m-track"><div class="m-fill"></div></div>
+                <div class="m-stat">↑ 8% from yesterday</div>
+              </div>
+              <div class="m-card">
+                <div class="m-lbl">Stress Signal</div>
+                <div class="m-val o">Med</div>
+                <div class="m-bars">
+                  <div class="m-bar a" style="height: 60%"></div>
+                  <div class="m-bar a" style="height: 80%"></div>
+                  <div class="m-bar a" style="height: 70%"></div>
+                  <div class="m-bar" style="height: 30%"></div>
+                  <div class="m-bar" style="height: 20%"></div>
+                  <div class="m-bar" style="height: 25%"></div>
+                </div>
+              </div>
+              <div class="m-card">
+                <div class="m-lbl">Next Break</div>
+                <div class="m-val b" style="font-size: 1.7rem">12:34</div>
+                <div class="m-stat">👁 Eye rest</div>
+              </div>
+              <div class="m-card">
+                <div class="m-lbl">Breaks Today</div>
+                <div class="m-val g" style="font-size: 1.7rem">14</div>
+                <div class="m-stat">🔥 Best streak</div>
+              </div>
+              <div class="m-card c2">
+                <div class="m-lbl">Activity Log</div>
+                <div class="m-rows">
+                  <div class="m-row">
+                    <span
+                      class="m-row-dot"
+                      style="background: var(--green)"
+                    ></span
+                    >👁 Eye rest completed<span class="m-row-t">2m ago</span>
+                  </div>
+                  <div class="m-row">
+                    <span
+                      class="m-row-dot"
+                      style="background: var(--blue)"
+                    ></span
+                    >💧 Hydration reminder<span class="m-row-t">18m ago</span>
+                  </div>
+                  <div class="m-row">
+                    <span
+                      class="m-row-dot"
+                      style="background: var(--orange)"
+                    ></span
+                    >☕ Focus drink taken<span class="m-row-t">44m ago</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     TICKER
+════════════════════════════ -->
+      <div class="ticker-strip" aria-hidden="true">
+        <div class="ticker-inner">
+          <span class="ticker-item"
+            ><strong>Free &amp; Open Source</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>MIT License</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Windows · macOS · Linux</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>Zero telemetry</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">No account required</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"
+            ><strong>Built with Electron + React + TypeScript</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Powered by Bun</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>v1.0.6 Latest Stable</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">20-20-20 Eye Protection</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"
+            ><strong>Health Battery System</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+          <!-- duplicate for seamless loop -->
+          <span class="ticker-item"
+            ><strong>Free &amp; Open Source</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>MIT License</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Windows · macOS · Linux</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>Zero telemetry</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">No account required</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"
+            ><strong>Built with Electron + React + TypeScript</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">Powered by Bun</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"><strong>v1.0.6 Latest Stable</strong></span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item">20-20-20 Eye Protection</span>
+          <span class="ticker-sep">◆</span>
+          <span class="ticker-item"
+            ><strong>Health Battery System</strong></span
+          >
+          <span class="ticker-sep">◆</span>
+        </div>
+      </div>
+
+      <!-- ════════════════════════════
+     METRICS
+════════════════════════════ -->
+      <section class="metrics-band" aria-label="Key statistics">
+        <div class="container">
+          <div class="metrics-grid">
+            <div class="metric-item reveal">
+              <div class="metric-num">4<span>+</span></div>
+              <div class="metric-lbl">Guided Wellness Activities</div>
+            </div>
+            <div class="metric-item reveal">
+              <div class="metric-num">3</div>
+              <div class="metric-lbl">Health Strictness Modes</div>
+            </div>
+            <div class="metric-item reveal">
+              <div class="metric-num">3</div>
+              <div class="metric-lbl">Desktop Platforms</div>
+            </div>
+            <div class="metric-item reveal">
+              <div class="metric-num">100<span>%</span></div>
+              <div class="metric-lbl">Free &amp; Open Source</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     PRODUCT PREVIEWS
+════════════════════════════ -->
+      <section
+        class="section previews-section"
+        aria-labelledby="previews-heading"
+      >
+        <div class="container">
+          <div class="section-header center reveal">
+            <div class="eyebrow">Wellness Overlays</div>
+            <h2 id="previews-heading">
+              Designed to Protect Your Health<br />While You Work
+            </h2>
+            <p>
+              Four guided overlays that interrupt gently, lead purposefully, and
+              get out of your way fast.
+            </p>
+          </div>
+          <div class="previews-grid reveal">
+            <article class="prev-card prev-green">
+              <div class="prev-overlay">
+                <span class="prev-ico">👁</span>
+                <div class="prev-timer g">00:20</div>
+                <div class="prev-hint">Blink slowly and look 20 feet away</div>
+                <span class="prev-badge g">Eye Protection</span>
+              </div>
+              <h3>Blink Reminder</h3>
+              <p>
+                20-20-20 technique to reduce eye strain and prevent dry eye
+                syndrome.
+              </p>
+            </article>
+            <article class="prev-card prev-orange">
+              <div class="prev-overlay">
+                <span class="prev-ico">☕</span>
+                <div class="prev-timer o">Sip Time</div>
+                <div class="prev-hint">Stay energized — grab your drink</div>
+                <span class="prev-badge o">Focus Drink</span>
+              </div>
+              <h3>Focus Drink</h3>
+              <p>
+                Scheduled prompts to refuel with coffee, tea, or juice during
+                long sessions.
+              </p>
+            </article>
+            <article class="prev-card prev-blue">
+              <div class="prev-overlay">
+                <span class="prev-ico">💧</span>
+                <div class="prev-timer b">Hydrate</div>
+                <div class="prev-hint">Drink 200ml of water now</div>
+                <span class="prev-badge b">Hydration</span>
+              </div>
+              <h3>Hydration Lock</h3>
+              <p>
+                Regular water reminders to maintain cognitive function and
+                energy levels.
+              </p>
+            </article>
+            <article class="prev-card prev-purple">
+              <div class="prev-overlay">
+                <span class="prev-ico">⚡</span>
+                <div class="prev-timer p">01:30</div>
+                <div class="prev-hint">Stand, stretch, breathe deeply</div>
+                <span class="prev-badge p">Energy Reset</span>
+              </div>
+              <h3>Energy Reset</h3>
+              <p>
+                Guided movement breaks to flush mental fatigue and restore full
+                focus.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     FEATURES
+════════════════════════════ -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-header center reveal">
+            <div class="eyebrow">Capabilities</div>
+            <h2 id="features-heading">
+              Powerful Wellness Features<br />for Developers
+            </h2>
+            <p>
+              Every feature built to help without interrupting — intelligent,
+              lightweight, and always on.
+            </p>
+          </div>
+          <div class="feats-grid">
+            <article class="feat reveal">
+              <div class="feat-chip g">🧠</div>
+              <h3>Live Stress Monitoring</h3>
+              <p>
+                Tracks keyboard and mouse activity signals in real time to
+                detect sustained stress patterns before they become fatigue.
+              </p>
+            </article>
+            <article class="feat reveal">
+              <div class="feat-chip g">🔋</div>
+              <h3>Health Battery System</h3>
+              <p>
+                A unique health battery drains during high-stress periods and
+                recharges during breaks — giving you an honest real-time
+                wellness score.
+              </p>
+            </article>
+            <article class="feat reveal">
+              <div class="feat-chip g">⏱</div>
+              <h3>Smart Randomized Breaks</h3>
+              <p>
+                Break reminders are intelligently randomized to avoid rigid
+                schedules and notification fatigue, so they always feel timely
+                rather than annoying.
+              </p>
+            </article>
+            <article class="feat purple reveal">
+              <div class="feat-chip p">👀</div>
+              <h3>Eye Protection Overlays</h3>
+              <p>
+                Guided blink reminders based on the 20-20-20 technique reduce
+                eye strain and prevent dry eye syndrome during long screen
+                sessions.
+              </p>
+            </article>
+            <article class="feat blue reveal">
+              <div class="feat-chip b">💧</div>
+              <h3>Hydration Lock</h3>
+              <p>
+                Gentle water reminders at scientifically suggested intervals.
+                Even mild dehydration degrades cognitive performance by up to
+                15%.
+              </p>
+            </article>
+            <article class="feat orange reveal">
+              <div class="feat-chip o">☕</div>
+              <h3>Focus Drink Reminder</h3>
+              <p>
+                Scheduled prompts for coffee, tea, or juice — integrated with
+                hydration goals so you stay energized without overdoing
+                caffeine.
+              </p>
+            </article>
+            <article class="feat reveal">
+              <div class="feat-chip g">🎯</div>
+              <h3>Health Strictness Modes</h3>
+              <p>
+                Three modes control how firmly breaks are enforced. Start
+                gentle, grow disciplined as the habit forms.
+              </p>
+              <div class="feat-tags">
+                <span class="ftag">Basic</span>
+                <span class="ftag o">Medium</span>
+                <span class="ftag g">Health Conscious</span>
+              </div>
+            </article>
+            <article class="feat reveal">
+              <div class="feat-chip g">⚡</div>
+              <h3>Manual Quick Actions</h3>
+              <p>
+                Trigger a blink exercise, short break, hydration reminder, or
+                focus drink instantly — no waiting for the next scheduled
+                reminder.
+              </p>
+            </article>
+            <article class="feat reveal">
+              <div class="feat-chip g">🔔</div>
+              <h3>Smart Notifications &amp; Auto-Start</h3>
+              <p>
+                Native desktop notifications and login auto-start support keep
+                Arokiyam running silently in the background, always on duty.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     DEVELOPER / BENTO
+════════════════════════════ -->
+      <section
+        class="section"
+        id="developer"
+        style="
+          background: var(--bg-raise);
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+        "
+        aria-labelledby="dev-heading"
+      >
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="eyebrow">Developer Friendly</div>
+            <h2 id="dev-heading">Built for the<br />People Who Build</h2>
+            <p>
+              Open source, well-structured, and built with the same tools you
+              use every day. Contributing feels like coming home.
+            </p>
+          </div>
+          <div class="bento">
+            <!-- Terminal -->
+            <div class="bento-card bento-a reveal">
+              <h3>Get Running in Minutes</h3>
+              <p>
+                Built on Bun for blazing-fast installs and a familiar developer
+                workflow from day one.
+              </p>
+              <div class="terminal">
+                <div class="term-bar">
+                  <span class="t-dot" style="background: #ef4444"></span>
+                  <span class="t-dot" style="background: #f59e0b"></span>
+                  <span class="t-dot" style="background: #22c55e"></span>
+                </div>
+                <div class="term-body">
+                  <div><span class="t-c"># Clone and install</span></div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w"
+                      >git clone github.com/anburocky3/arokiyam-app</span
+                    >
+                  </div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun install</span>
+                  </div>
+                  <div>&nbsp;</div>
+                  <div><span class="t-c"># Start development</span></div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun run dev</span>
+                  </div>
+                  <div>&nbsp;</div>
+                  <div><span class="t-c"># Build for your platform</span></div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun run build:win</span>
+                  </div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun run build:mac</span>
+                  </div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun run build:linux</span>
+                  </div>
+                  <div>&nbsp;</div>
+                  <div><span class="t-c"># Publish a new release</span></div>
+                  <div>
+                    <span class="t-g">$</span>
+                    <span class="t-w">bun run release:patch</span>
+                  </div>
+                  <div>
+                    <span class="t-b">✔</span>
+                    <span class="t-w">Bumped to v1.0.7 · Tag pushed</span>
+                  </div>
+                  <div>
+                    <span class="t-b">✔</span>
+                    <span class="t-w">GitHub Actions CI triggered</span>
+                  </div>
+                  <div>
+                    <span class="t-g">✔</span>
+                    <span class="t-w">All lint &amp; type checks passed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Capabilities checklist -->
+            <div class="bento-card bento-b reveal">
+              <h3>Enterprise-Grade Capabilities</h3>
+              <p>
+                Everything you'd expect from a production desktop application.
+              </p>
+              <div class="dev-checks">
+                <div class="dev-check">
+                  Cross-platform (Windows, macOS, Linux)
+                </div>
+                <div class="dev-check">Tag-based GitHub Release automation</div>
+                <div class="dev-check">Auto-start on system login</div>
+                <div class="dev-check">Lightweight, minimal CPU footprint</div>
+                <div class="dev-check">
+                  Global input via
+                  <code
+                    style="
+                      color: var(--green);
+                      font-size: 0.78rem;
+                      background: var(--green-lo);
+                      padding: 1px 5px;
+                      border-radius: 4px;
+                    "
+                    >uiohook-napi</code
+                  >
+                </div>
+                <div class="dev-check">TypeScript strict mode throughout</div>
+              </div>
+            </div>
+
+            <!-- Stack + who -->
+            <div class="bento-card bento-c reveal">
+              <h3>Tech Stack</h3>
+              <div class="stack-row" style="margin-bottom: 24px">
+                <span class="stack-pill">⚡ Electron</span>
+                <span class="stack-pill">⚛️ React</span>
+                <span class="stack-pill">🔷 TypeScript</span>
+                <span class="stack-pill">🎨 Tailwind</span>
+                <span class="stack-pill">🐇 Bun</span>
+                <span class="stack-pill">📦 electron-builder</span>
+              </div>
+              <h3
+                style="
+                  font-size: 0.82rem;
+                  letter-spacing: 0.1em;
+                  text-transform: uppercase;
+                  color: var(--txt-3);
+                  margin-bottom: 10px;
+                "
+              >
+                Perfect for
+              </h3>
+              <div class="who-row">
+                <span class="who-chip">👨‍💻 Developers</span>
+                <span class="who-chip">🎨 Designers</span>
+                <span class="who-chip">🏠 Remote Workers</span>
+                <span class="who-chip">🎮 Gamers</span>
+                <span class="who-chip">✍️ Writers</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     PLATFORMS / DOWNLOAD
+════════════════════════════ -->
+      <section
+        class="section"
+        id="platforms"
+        aria-labelledby="platforms-heading"
+      >
+        <div class="container">
+          <div class="section-header center reveal">
+            <div class="eyebrow">Download</div>
+            <h2 id="platforms-heading">
+              Works Everywhere.<br />Download for Your Platform.
+            </h2>
+            <p>
+              Free forever. No account. No telemetry. Pick your platform and get
+              started in seconds.
+            </p>
+          </div>
+
+          <!-- Version badge bar -->
+          <div class="dl-version-bar reveal">
+            <span class="dl-ver-tag"
+              ><span class="dl-ver-dot"></span>Latest Stable</span
+            >
+            <strong>v1.0.6</strong>
+            <span class="dl-sep"></span>
+            <span>Released March 2026</span>
+            <span class="dl-sep"></span>
+            <span>MIT License</span>
+            <span class="dl-sep"></span>
+            <span>Built with Electron + React + TypeScript</span>
+          </div>
+
+          <!-- Three-panel grid -->
+          <div class="plats-wrap reveal">
+            <!-- WINDOWS -->
+            <article
+              class="plat-panel pp-win"
+              aria-labelledby="plat-win-heading"
+            >
+              <div class="plat-head">
+                <div class="plat-os-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path d="M3 4.8L13.2 3.3V13.2H3V4.8Z" fill="#0078d4" />
+                    <path d="M14.4 3.1L25 1.5V13.2H14.4V3.1Z" fill="#0078d4" />
+                    <path d="M3 14.4H13.2V24.2L3 22.7V14.4Z" fill="#0078d4" />
+                    <path
+                      d="M14.4 14.4H25V26.1L14.4 24.5V14.4Z"
+                      fill="#0078d4"
+                    />
+                  </svg>
+                </div>
+                <div class="plat-head-text">
+                  <h3 id="plat-win-heading">Windows</h3>
+                  <p class="plat-desc">Windows 10 / 11 · x64</p>
+                </div>
+              </div>
+              <div class="plat-features">
+                <div class="plat-feat">
+                  Native Windows installer with silent mode
+                </div>
+                <div class="plat-feat">
+                  System tray &amp; auto-start on login
+                </div>
+                <div class="plat-feat">Windows 10 / 11 toast notifications</div>
+                <div class="plat-feat">
+                  Low background CPU &amp; memory usage
+                </div>
+              </div>
+              <div class="plat-dl-zone">
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/releases/download/v1.0.6/arokiyam-1.0.6-setup.exe"
+                  class="dl-btn-primary"
+                  aria-label="Download Arokiyam installer for Windows"
+                >
+                  <div class="dl-btn-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 4v12M8 16l4 4 4-4" />
+                      <path d="M4 20h16" />
+                    </svg>
+                  </div>
+                  <div class="dl-btn-body">
+                    <div class="dl-type">Windows Installer</div>
+                    <div class="dl-filename">arokiyam-1.0.6-setup.exe</div>
+                  </div>
+                  <div class="dl-btn-arrow">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </article>
+
+            <!-- MACOS -->
+            <article
+              class="plat-panel pp-mac"
+              aria-labelledby="plat-mac-heading"
+            >
+              <div class="plat-head">
+                <div class="plat-os-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18.5 2C17 3.5 15.8 5.7 16.2 8c2.4-.1 4.8-1.7 6-3.5C21 2.5 19 1.5 18.5 2z"
+                      fill="#ccc"
+                    />
+                    <path
+                      d="M22.5 8.8c-1.3-.1-3.5.4-5.1 1.9-1.7 1.5-2.6 3.7-2.3 6.2.3 2.3 1.4 4.5 3.2 5.9.8.6 1.8 1.2 2.9 1.2.8 0 1.5-.3 2.1-.6.4-.2 1.1-.5 1.7-.5.6 0 1.2.3 1.6.5.6.3 1.2.6 2 .6 1.2 0 2.3-.7 3.1-1.3 1.1-.9 2-2.2 2.4-3.5-1.9-.8-3.2-2.9-3.1-5.1.1-1.9 1.1-3.5 2.7-4.4-.9-1.8-2.6-3-4.4-3.3-.7-.1-1.4-.1-2.1.2-.5.2-1.3.5-2 .5-.7 0-1.4-.2-2-.4-.5-.2-1-.4-1.7-.4z"
+                      fill="#ccc"
+                    />
+                  </svg>
+                </div>
+                <div class="plat-head-text">
+                  <h3 id="plat-mac-heading">macOS</h3>
+                  <p class="plat-desc">
+                    macOS 11+ · Universal (Intel + Apple Silicon)
+                  </p>
+                </div>
+              </div>
+              <div class="plat-features">
+                <div class="plat-feat">
+                  Universal binary — Intel &amp; Apple Silicon
+                </div>
+                <div class="plat-feat">Login Items auto-start support</div>
+                <div class="plat-feat">Native macOS notification centre</div>
+                <div class="plat-feat">Signed &amp; notarized DMG package</div>
+              </div>
+              <div class="plat-dl-zone">
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/releases/download/v1.0.6/arokiyam-1.0.6.dmg"
+                  class="dl-btn-primary"
+                  aria-label="Download Arokiyam DMG for macOS"
+                >
+                  <div class="dl-btn-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 4v12M8 16l4 4 4-4" />
+                      <path d="M4 20h16" />
+                    </svg>
+                  </div>
+                  <div class="dl-btn-body">
+                    <div class="dl-type">macOS Disk Image</div>
+                    <div class="dl-filename">arokiyam-1.0.6.dmg</div>
+                  </div>
+                  <div class="dl-btn-arrow">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </div>
+                </a>
+              </div>
+            </article>
+
+            <!-- LINUX -->
+            <article
+              class="plat-panel pp-lnx"
+              aria-labelledby="plat-lnx-heading"
+            >
+              <div class="plat-head">
+                <div class="plat-os-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M14 2C7.37 2 2 7.37 2 14s5.37 12 12 12 12-5.37 12-12S20.63 2 14 2z"
+                      fill="none"
+                      stroke="#f97316"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      d="M11 10.5c0-1.66 1.34-3 3-3s3 1.34 3 3c0 1.2-.71 2.24-1.73 2.73L15 19h-2l-.27-5.77A3 3 0 0111 10.5z"
+                      fill="#f97316"
+                      opacity=".8"
+                    />
+                    <path
+                      d="M10 21h8"
+                      stroke="#f97316"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="plat-head-text">
+                  <h3 id="plat-lnx-heading">Linux</h3>
+                  <p class="plat-desc">
+                    Ubuntu, Debian, Fedora &amp; more · x64
+                  </p>
+                </div>
+              </div>
+              <div class="plat-features">
+                <div class="plat-feat">
+                  AppImage — portable, no install required
+                </div>
+                <div class="plat-feat">DEB package for apt-based systems</div>
+                <div class="plat-feat">XDG desktop auto-start support</div>
+                <div class="plat-feat">
+                  libnotify desktop notification support
+                </div>
+              </div>
+              <div class="plat-dl-zone">
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/releases/download/v1.0.6/arokiyam-1.0.6.AppImage"
+                  class="dl-btn-primary"
+                  aria-label="Download Arokiyam AppImage for Linux"
+                >
+                  <div class="dl-btn-icon">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M12 4v12M8 16l4 4 4-4" />
+                      <path d="M4 20h16" />
+                    </svg>
+                  </div>
+                  <div class="dl-btn-body">
+                    <div class="dl-type">AppImage · Portable</div>
+                    <div class="dl-filename">arokiyam-1.0.6.AppImage</div>
+                  </div>
+                  <div class="dl-btn-arrow">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M7 17L17 7M7 7h10v10" />
+                    </svg>
+                  </div>
+                </a>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/releases/download/v1.0.6/arokiyam-1.0.6-amd64.deb"
+                  class="dl-btn-alt"
+                  aria-label="Download Arokiyam DEB package for Linux"
+                >
+                  <span>arokiyam-1.0.6-amd64.deb — Debian / Ubuntu</span>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M7 17L17 7M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+          <!-- /plats-wrap -->
+
+          <!-- Release notes strip -->
+          <div class="dl-release-strip reveal">
+            <a
+              href="https://github.com/anburocky3/arokiyam-app/releases"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"
+                />
+              </svg>
+              View all releases
+            </a>
+            <div class="dl-sep"></div>
+            <a
+              href="https://github.com/anburocky3/arokiyam-app/blob/main/README.md"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24">
+                <path
+                  d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"
+                />
+                <polyline points="14 2 14 8 20 8" />
+              </svg>
+              Read the docs
+            </a>
+            <div class="dl-sep"></div>
+            <a
+              href="https://github.com/anburocky3/arokiyam-app/issues"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="12" y1="8" x2="12" y2="12" />
+                <line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              Report an issue
+            </a>
+            <div class="dl-sep"></div>
+            <a
+              href="https://github.com/anburocky3/arokiyam-app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                />
+              </svg>
+              Star on GitHub
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     PROBLEM VS SOLUTION
+════════════════════════════ -->
+      <section
+        class="section"
+        style="
+          background: var(--bg-raise);
+          border-top: 1px solid var(--border);
+          border-bottom: 1px solid var(--border);
+        "
+        aria-labelledby="compare-heading"
+      >
+        <div class="container">
+          <div class="section-header center reveal">
+            <div class="eyebrow">Why It Matters</div>
+            <h2 id="compare-heading">
+              Every Developer Problem.<br />One Thoughtful Solution.
+            </h2>
+            <p>
+              Arokiyam addresses the six most common health issues developers
+              face during long coding sessions.
+            </p>
+          </div>
+          <div class="compare-wrap reveal">
+            <table
+              class="compare-table"
+              role="table"
+              aria-label="Problem and solution comparison"
+            >
+              <thead>
+                <tr>
+                  <th class="col-problem" scope="col">The Problem</th>
+                  <th scope="col" style="width: 52px"></th>
+                  <th class="col-solution" scope="col">Arokiyam's Solution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Eye strain from hours of uninterrupted screen time</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>Blink reminder overlays using the 20-20-20 technique</td>
+                </tr>
+                <tr>
+                  <td>Dehydration during deep focus sessions</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>Smart water reminders at evidence-backed intervals</td>
+                </tr>
+                <tr>
+                  <td>Mental fatigue eroding code quality over time</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>Health battery with guided energy reset breaks</td>
+                </tr>
+                <tr>
+                  <td>Overworking past sustainable productivity limits</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>
+                    Randomized smart break alerts that avoid alarm fatigue
+                  </td>
+                </tr>
+                <tr>
+                  <td>Energy crashes and afternoon slumps</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>
+                    Focus drink reminders to maintain steady energy levels
+                  </td>
+                </tr>
+                <tr>
+                  <td>Repetitive rigid reminders becoming background noise</td>
+                  <td class="col-icon"><span class="sol">✓</span></td>
+                  <td>
+                    Intelligently randomized timing that always feels natural
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     FAQ
+════════════════════════════ -->
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header center reveal">
+            <div class="eyebrow">FAQ</div>
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <p>Everything you need to know before downloading.</p>
+          </div>
+          <div class="faq-list reveal" role="list">
+            <div class="faq-item" role="listitem">
+              <button
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls="faq-a-1"
+              >
+                Is Arokiyam completely free?
+                <span class="faq-chevron"
+                  ><svg viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" /></svg
+                ></span>
+              </button>
+              <div class="faq-a" id="faq-a-1" role="region">
+                Yes. Arokiyam is 100% free and open-source under the MIT
+                license. There is no paid tier, no premium plan, no account
+                required, and absolutely no telemetry or data collection of any
+                kind.
+              </div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls="faq-a-2"
+              >
+                How does Arokiyam monitor stress without invading privacy?
+                <span class="faq-chevron"
+                  ><svg viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" /></svg
+                ></span>
+              </button>
+              <div class="faq-a" id="faq-a-2" role="region">
+                Arokiyam uses
+                <code
+                  style="
+                    color: var(--green);
+                    background: var(--green-lo);
+                    padding: 1px 5px;
+                    border-radius: 4px;
+                  "
+                  >uiohook-napi</code
+                >
+                to capture only the frequency and intensity of keyboard and
+                mouse activity — never the content of what you type. All data
+                stays on your device and is never transmitted anywhere.
+              </div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls="faq-a-3"
+              >
+                What platforms are supported?
+                <span class="faq-chevron"
+                  ><svg viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" /></svg
+                ></span>
+              </button>
+              <div class="faq-a" id="faq-a-3" role="region">
+                Arokiyam v1.0.6 supports Windows (Installer .exe), macOS (DMG),
+                and Linux via AppImage (portable) and Debian package (.deb). All
+                builds are available on the GitHub Releases page.
+              </div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls="faq-a-4"
+              >
+                What is the Health Strictness Mode?
+                <span class="faq-chevron"
+                  ><svg viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" /></svg
+                ></span>
+              </button>
+              <div class="faq-a" id="faq-a-4" role="region">
+                Three modes govern how firmly break reminders are enforced.
+                <strong style="color: var(--txt)">Basic</strong> allows freely
+                skipping and snoozing.
+                <strong style="color: var(--txt)">Medium</strong> limits snooze
+                frequency — the recommended default.
+                <strong style="color: var(--txt)">Health Conscious</strong>
+                minimizes skip options for those who want breaks to be
+                non-negotiable.
+              </div>
+            </div>
+            <div class="faq-item" role="listitem">
+              <button
+                class="faq-q"
+                aria-expanded="false"
+                aria-controls="faq-a-5"
+              >
+                How do I contribute to Arokiyam?
+                <span class="faq-chevron"
+                  ><svg viewBox="0 0 24 24">
+                    <polyline points="6 9 12 15 18 9" /></svg
+                ></span>
+              </button>
+              <div class="faq-a" id="faq-a-5" role="region">
+                Fork the repository on GitHub, create a feature branch from
+                <code
+                  style="
+                    color: var(--green);
+                    background: var(--green-lo);
+                    padding: 1px 5px;
+                    border-radius: 4px;
+                  "
+                  >main</code
+                >, and submit a PR. Please follow the commit style guide in the
+                README. All PRs should pass lint and type checks before review.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ════════════════════════════
+     CTA FINAL
+════════════════════════════ -->
+      <section class="cta-final" aria-labelledby="cta-heading">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-rings" aria-hidden="true">
+          <div class="cta-ring"></div>
+          <div class="cta-ring"></div>
+          <div class="cta-ring"></div>
+        </div>
+        <div class="container" style="position: relative">
+          <div class="eyebrow" style="justify-content: center">Start Today</div>
+          <h2 id="cta-heading" class="reveal">
+            Start Building <span class="gradient-text">Healthier</span
+            ><br />Work Habits Today
+          </h2>
+          <p class="reveal">
+            Let Arokiyam protect your health while you focus on building great
+            software.
+          </p>
+          <div class="cta-btns reveal">
+            <a
+              href="https://github.com/anburocky3/arokiyam-app/releases/tag/v1.0.6"
+              class="btn btn-primary"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.5"
+                aria-hidden="true"
+              >
+                <path d="M12 4v12M8 16l4 4 4-4" />
+                <path d="M4 20h16" />
+              </svg>
+              Download Arokiyam
+            </a>
+            <a
+              href="https://github.com/anburocky3/arokiyam-app"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              ⭐ Star on GitHub
+            </a>
+          </div>
+          <p class="cta-note reveal">
+            <span>MIT License</span> · No account required · No telemetry · Runs
+            on Windows, macOS &amp; Linux
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- ════════════════════════════
+     FOOTER
+════════════════════════════ -->
+    <footer role="contentinfo">
+      <div class="container">
+        <div class="foot-main">
+          <!-- Brand -->
+          <div>
+            <a href="/" class="foot-logo" aria-label="Arokiyam home">
+              <div class="nav-logo-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                </svg>
+              </div>
+              Arokiyam
+            </a>
+            <p class="foot-tagline">
+              A free, open-source desktop wellness companion for developers.
+              Monitor stress, take guided breaks, and build healthier work
+              habits — one session at a time.
+            </p>
+            <div class="foot-socials" aria-label="Social links">
+              <a
+                href="https://github.com/anburocky3/arokiyam-app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soc-btn"
+                aria-label="GitHub"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.528 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.272.098-2.65 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.378.202 2.397.1 2.65.64.699 1.028 1.592 1.028 2.683 0 3.842-2.337 4.687-4.565 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.162 22 16.416 22 12c0-5.523-4.477-10-10-10z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://discord.gg/6ktMR65YMy"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soc-btn"
+                aria-label="Discord"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://www.youtube.com/c/cyberdudenetworks"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soc-btn"
+                aria-label="YouTube"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"
+                  />
+                </svg>
+              </a>
+              <a
+                href="https://twitter.com/anburocky3"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="soc-btn"
+                aria-label="Twitter / X"
+              >
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <nav class="foot-col" aria-label="Product links">
+            <h5>Product</h5>
+            <ul>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#platforms">Download</a></li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/releases"
+                  target="_blank"
+                  rel="noopener"
+                  >Release Notes <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/blob/main/README.md"
+                  target="_blank"
+                  rel="noopener"
+                  >Documentation <span class="ext">↗</span></a
+                >
+              </li>
+              <li><a href="#faq">FAQ</a></li>
+            </ul>
+          </nav>
+
+          <nav class="foot-col" aria-label="Developer links">
+            <h5>Developers</h5>
+            <ul>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app"
+                  target="_blank"
+                  rel="noopener"
+                  >GitHub Repo <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/pulls"
+                  target="_blank"
+                  rel="noopener"
+                  >Contribute <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/issues"
+                  target="_blank"
+                  rel="noopener"
+                  >Report a Bug <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/blob/main/LICENSE"
+                  target="_blank"
+                  rel="noopener"
+                  >MIT License <span class="ext">↗</span></a
+                >
+              </li>
+              <li><a href="#developer">Tech Stack</a></li>
+            </ul>
+          </nav>
+
+          <nav class="foot-col" aria-label="Community links">
+            <h5>Community</h5>
+            <ul>
+              <li>
+                <a
+                  href="https://discord.gg/6ktMR65YMy"
+                  target="_blank"
+                  rel="noopener"
+                  >Discord <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/c/cyberdudenetworks"
+                  target="_blank"
+                  rel="noopener"
+                  >CyberDude YouTube <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://anbuselvan-annamalai.com"
+                  target="_blank"
+                  rel="noopener"
+                  >Author's Website <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3"
+                  target="_blank"
+                  rel="noopener"
+                  >@anburocky3 <span class="ext">↗</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://github.com/anburocky3/arokiyam-app/stargazers"
+                  target="_blank"
+                  rel="noopener"
+                  >⭐ Star on GitHub</a
+                >
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="foot-bottom">
+          <p class="foot-copy">
+            All Rights Reserved © 2026 Anbuselvan Annamalai
+          </p>
+          <p class="foot-made">
+            Made with ❤️ by
+            <a
+              href="https://anbuselvan-annamalai.com"
+              target="_blank"
+              rel="noopener"
+              >Anbuselvan Rocky</a
+            >
+          </p>
+          <div class="foot-badges" aria-label="Tech stack">
+            <span class="f-badge">Electron</span>
+            <span class="f-badge">React</span>
+            <span class="f-badge">TypeScript</span>
+            <span class="f-badge">v1.0.6</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ── nav scroll state ── */
+      const nav = document.getElementById("nav");
+      window.addEventListener(
+        "scroll",
+        () => {
+          nav.classList.toggle("scrolled", window.scrollY > 20);
+        },
+        { passive: true },
+      );
+
+      /* ── scroll reveal ── */
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+
+      /* stagger grids */
+      document
+        .querySelectorAll(
+          ".feats-grid, .previews-grid, .plats-wrap, .metrics-grid, .foot-main",
+        )
+        .forEach((g) => {
+          [...g.children].forEach((c, i) => {
+            if (!c.classList.contains("reveal")) c.classList.add("reveal");
+            c.style.transitionDelay = i * 0.07 + "s";
+          });
+        });
+
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+      /* ── faq accordion ── */
+      document.querySelectorAll(".faq-q").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((i) => {
+            i.classList.remove("open");
+            i.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            btn.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+
+      /* ── subtle parallax on hero scan ── */
+      window.addEventListener(
+        "scroll",
+        () => {
+          const scan = document.querySelector(".hero-lines");
+          if (scan)
+            scan.style.transform = `translateY(${window.scrollY * 0.12}px)`;
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
+</html>
